@@ -4,7 +4,7 @@ blueprint:
     # ⭐ Cover Control Automation (CCA) ⭐
     Cover Control Automation is a comprehensive Home Assistant blueprint which automatically manages your window coverings (such as roller shutters and blinds) based on time, the position of the sun, and weather conditions. It adapts intelligently to your preferences, largely eliminating the need for manual adjustments.
 
-    **Version**: 2026.10.12 V3
+    **Version**: 2026.10.12 V4
 
     ### 🔗 Resources & Support
     📢 **Latest Changes**: [Changelog](https://hvorragend.github.io/ha-blueprints/CHANGELOG) | ✨ **Highlights**: [Key Features](https://hvorragend.github.io/ha-blueprints/#key-features)
@@ -2750,7 +2750,8 @@ trigger_variables:
 ################################################################################
 
 variables:
-  version: "2026.10.12 V3"
+  version: "2026.10.12 V4"
+  automation_name: "{{ entity_name(this.entity_id) if entity_name is defined else this.attributes.friendly_name | default(this.entity_id) }}"
 
   # Force pause
   is_paused: "{{ force_pause != [] and states(force_pause) in ['on', 'true'] }}"
@@ -4767,7 +4768,7 @@ actions:
             then:
               - action: logbook.log
                 data:
-                  name: "{{ this.attributes.friendly_name }}"
+                  name: "{{ automation_name }}"
                   entity_id: "{{ this.entity_id }}"
                   message: |-
                     Trigger: {{ trigger.id | default('manual') }} | 
@@ -5048,7 +5049,7 @@ actions:
               level: warning
               logger: "blueprints.hvorragend.cca"
               message: >-
-                Cover Control Automation ({{ friendly_name }}): weather.get_forecasts for
+                Cover Control Automation ({{ automation_name }}): weather.get_forecasts for
                 {{ shading_forecast_sensor }} (type '{{ shading_forecast_type }}') returned an empty
                 forecast - forecast-based shading conditions cannot be evaluated and will be treated as
                 not met. The weather entity is available but provides no forecast data (often a temporary
@@ -6022,7 +6023,7 @@ actions:
       - action: system_log.write
         data:
           message: >-
-            Cover Control Automation ({{ friendly_name }}): CONFIGURATION ERROR - configured
+            Cover Control Automation ({{ automation_name }}): CONFIGURATION ERROR - configured
             {{ 'entity is' if missing_entities | count == 1 else 'entities are' }} disabled or deleted:
             {{ missing_entities | join(', ') }}. A disabled entity is not an outage - it never comes
             back, so CCA cannot fall back to a last known value and no recovery can correct it.
@@ -6077,7 +6078,7 @@ actions:
       - action: system_log.write
         data:
           message: >-
-            Cover Control Automation ({{ friendly_name }}): CONFIGURATION ERROR - Cover Status Helper is required but not configured.
+            Cover Control Automation ({{ automation_name }}): CONFIGURATION ERROR - Cover Status Helper is required but not configured.
             Please configure a Cover Status Helper (input_text entity) in the automation settings.
           level: error
       - repeat:
@@ -6100,7 +6101,7 @@ actions:
       - action: system_log.write
         data:
           message: >-
-            Cover Control Automation ({{ friendly_name }}): CRITICAL CONFIGURATION ERROR - Cover Status Helper max length is {{ check_status_helper_length }} characters but at least 225 are required (recommended: 254).
+            Cover Control Automation ({{ automation_name }}): CRITICAL CONFIGURATION ERROR - Cover Status Helper max length is {{ check_status_helper_length }} characters but at least 225 are required (recommended: 254).
             Helper: {{ cover_status_helper }}
             The automation cannot persist state with the current max length. Increase the 'Maximum length' setting of the input_text helper.
           level: error
@@ -9049,7 +9050,7 @@ actions:
         then:
           - action: logbook.log
             data:
-              name: "{{ this.attributes.friendly_name }}"
+              name: "{{ automation_name }}"
               entity_id: "{{ this.entity_id }}"
               message: |-
                 Branch: No operational branch matched | 

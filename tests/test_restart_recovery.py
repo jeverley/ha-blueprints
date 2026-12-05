@@ -376,7 +376,7 @@ class TestDisabledEntity:
 
     def _message(self, **over) -> str:
         log = next(s for s in self._validation()["then"] if s.get("action") == "system_log.write")
-        args = dict(friendly_name="Bedroom", missing_entities=["binary_sensor.win"],
+        args = dict(automation_name="Bedroom", missing_entities=["binary_sensor.win"],
                     missing_critical=[], missing_contacts=["binary_sensor.win"],
                     helper_state_window="opn")
         args.update(over)

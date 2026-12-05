@@ -1,5 +1,9 @@
 **Note:** Previous changes are archived here: [CHANGELOG_OLD.md](https://hvorragend.github.io/ha-blueprints/CHANGELOG_OLD).
 
+# CCA 2026.10.12 V4
+
+- 🐛 **Fix:** Configuration error messages in the Home Assistant log name the automation again. They read a variable that was never defined, so the log showed `Cover Control Automation ()` along with a template warning. The messages and the logbook entries now use `entity_name()` where Home Assistant provides it, because the `friendly_name` attribute is being deprecated, and fall back to that attribute on older releases.
+
 # CCA 2026.10.12 V3
 
 - 🐛 **Fix:** With **"Limit how far cover lowers when a contact sensor state is unreadable"** enabled, an unreadable tilted contact no longer **raises** a cover that sits below the ventilation position, by depth or, on tilt covers whose closed, shading and ventilation positions share one depth, by a slat angle more closed than the ventilation angle (the slat-angle re-check at a new sun stage is held too). The option limits lowering, but the ventilation floor was also driven upwards: e.g. a blind closed by hand in a room whose tilt sensor read `unknown` was lifted back to the ventilation position when the resident sensor switched on, and again at every later event that reconciled to the floor. The unconfirmed reading now only caps further lowering; a confirmed tilt still raises the cover to the floor, and window, resident and shading state keep following their normal transitions. A live Force function keeps its own authority.

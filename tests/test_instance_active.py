@@ -112,7 +112,7 @@ class TestGoneSwitchStopsTheRun:
     def test_the_message_says_a_second_instance_may_own_the_cover(self):
         log = next(s for s in self._validation()["then"]
                    if s.get("action") == "system_log.write")
-        msg = _render(log["data"]["message"], {}, friendly_name="Bedroom",
+        msg = _render(log["data"]["message"], {}, automation_name="Bedroom",
                       missing_entities=[SWITCH], missing_critical=[], missing_contacts=[],
                       helper_state_window="cls", instance_active=SWITCH)
         assert "two automations driving the same cover" in msg
